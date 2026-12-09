@@ -10,6 +10,10 @@ Optional:
     - source_api_id
     - source_api_association_config (block):
         - merge_type (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -22,6 +26,11 @@ EOT
     source_api_association_config = optional(list(object({
       merge_type = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

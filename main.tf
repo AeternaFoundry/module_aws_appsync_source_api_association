@@ -14,5 +14,14 @@ resource "aws_appsync_source_api_association" "appsync_source_api_associations" 
       merge_type = source_api_association_config.value.merge_type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
